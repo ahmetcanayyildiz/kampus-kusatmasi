@@ -22,15 +22,18 @@ export function katTusu(kod:string){
 export const herhangiTus = { sayac: 0 };
 
 let kuruldu = false;
+/** bilerek: kilidi oyun açtı (harita, final); değilse oyuncu Esc'ye basmıştır */
+export const kilit = { bilerek: false, tuval: null as HTMLElement | null };
 export function girdiKur(tuval: HTMLElement) {
   if (kuruldu) return;
   kuruldu = true;
+  kilit.tuval = tuval;
   const oyunTuslari = new Set(['KeyT','Backspace','KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyM', 'KeyN', 'KeyP', 'KeyH', 'KeyG', 'KeyR', 'KeyE',
     // çatışma: 1-4 silah, Q sonraki silah, F saldırı, V blok / ikincil atış, C atılma (E bitirici)
     'Digit1', 'Digit2', 'Digit3', 'Digit4', 'KeyQ', 'KeyF', 'KeyV', 'KeyC']);
   const odakta = () => {
-    const { faz, buyukHarita } = useArayuz.getState();
-    return faz === 'oyun' && !buyukHarita;
+    const { faz, buyukHarita, durdu } = useArayuz.getState();
+    return faz === 'oyun' && !buyukHarita && !durdu;
   };
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || !oyunTuslari.has(e.code)) return;
@@ -61,6 +64,12 @@ export function girdiKur(tuval: HTMLElement) {
     }
   });
 }
-export const fareyiBirak = () => { if (document.pointerLockElement) document.exitPointerLock(); };
+export const fareyiBirak = () => { if (document.pointerLockElement) { kilit.bilerek = true; document.exitPointerLock(); } };
+/** Duraklatmadan dönünce fareyi yeniden kilitler. Tarayıcı Esc'den sonraki ilk saniyede izin vermez: bir kez daha denenir. */
+export function fareyiKilitle(tekrar = true) {
+  const { faz, buyukHarita, durdu, telefon } = useArayuz.getState();
+  if (faz !== 'oyun' || buyukHarita || durdu || telefon || document.pointerLockElement) return;
+  (kilit.tuval?.requestPointerLock?.() as Promise<void> | undefined)?.catch?.(() => { if (tekrar) setTimeout(() => fareyiKilitle(false), 1400); });
+}
 
 export const girdiTemizle = () => { basili.clear(); birKez.clear(); fareBasili.clear(); fareBirKez.clear(); fare.dx = fare.dy = 0; };

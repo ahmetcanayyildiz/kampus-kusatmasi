@@ -416,3 +416,15 @@ kbd { display: inline-block; min-width: 1.5em; padding: 0 0.35em; margin-right: 
 .ca-can b, .ca-enerji b { font-variant-numeric: tabular-nums; }
 .ca-slot.ca-secili { background: #ffd07c; color: #102e38; border-bottom-color: #e88a39; }
 .ca-slot.ca-secili kbd { background: #102e38; color: #fff5df; }
+
+/* Duraklatma ekranı (Esc) */
+.arayuz.durdu > *:not(.duraklat), .arayuz.durdu > *:not(.duraklat) * { animation-play-state: paused !important; }
+.duraklat { position: absolute; inset: 0; z-index: 40; display: grid; align-items: center; background: #071d25d9; pointer-events: auto; cursor: default; }
+.duraklat-kart { padding-left: max(6vw, 22px); }
+.duraklat h2 { margin: 0 0 22px; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: clamp(30px, 5vw, 84px); line-height: 1; color: #fff5df; }
+.duraklat .baslik-secim { display: grid; justify-items: start; gap: 8px; }
+.duraklat .baslik-secim .baslik-bas { width: auto; min-width: clamp(220px, 22vw, 380px); min-height: 44px; }
+.duraklat p { margin: 18px 0 0; font-size: 16px; font-weight: 500; color: #fff5df; }
+.duraklat kbd { font: inherit; font-weight: 700; padding: 1px 8px; background: #ffe1a2; color: #102e38; border-radius: 2px; }
+.arayuz .duraklat .yardim { top: 50%; transform: translateY(-50%); max-height: calc(100dvh - 60px); animation: none; }
+@media (max-height: 540px) { .duraklat h2 { margin-bottom: 8px; } .duraklat .baslik-secim { gap: 4px; } .duraklat .baslik-secim .baslik-bas { min-height: 32px; } .duraklat p { margin-top: 8px; } }

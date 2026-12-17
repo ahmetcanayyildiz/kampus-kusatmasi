@@ -27,6 +27,8 @@ export function sesBaslat() {
   k.start(); lfo.start();
   kusPlanla();
 }
+/** Oyun duraklayınca bütün sesler ve müzik oldukları yerde durur, sonra oradan sürer. */
+export const sesDuraklat = (d: boolean) => { void (d ? ctx?.suspend() : ctx?.resume()); };
 export const sesAcik = () => acik;
 /** Müzik için ana düğüm: ses kapalıyken de çalar (duyulmaz), K ile açılınca yerinden sürer. */
 export const sesDugumu = () => (ctx ? { ctx, ana } : null);

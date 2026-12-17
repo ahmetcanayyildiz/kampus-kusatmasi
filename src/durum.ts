@@ -29,6 +29,8 @@ interface Arayuz {
   foto: boolean;
   buyukHarita: boolean;
   yardim: boolean;
+  /** Esc ile duraklatıldı (src/arayuz/Duraklat.tsx) */
+  durdu: boolean;
   nasil: boolean;
   katkilar: boolean;
   /** Oyundaki telefon elde: nizamiyede görevliye gösteriliyor (src/oyun/telefonGecis.ts) */
@@ -53,7 +55,7 @@ interface Arayuz {
 let afisSayac = 0;
 let afisZaman: ReturnType<typeof setTimeout> | undefined;
 export const useArayuz = create<Arayuz>((set) => ({
-  faz: 'baslik', gece: false, foto: false, buyukHarita: false, yardim: false, nasil: false, katkilar: false, grafik: ilkGrafik(),
+  faz: 'baslik', gece: false, foto: false, buyukHarita: false, yardim: false, durdu: false, nasil: false, katkilar: false, grafik: ilkGrafik(),
   gezi: false, hayattaKal: false, telefon: false, qrYakin: false, qrOnayli: false, nizamiyedenGecti: false,
   gorevNo: 1, gorevDurum: 'bekliyor', gorevAsama: 0, kalan: 0, afis: null, ipucu: '', kart: null, konusma: null,
   ayarla: (p) => set(p),

@@ -60,6 +60,7 @@ kampus-kusatmasi/
 ├── public/
 │   ├── ses/             geliş, komutan ve zafer müzikleri (src/oyun/muzikUret.ts ile üretildi)
 │   ├── varliklar/       Kenney karakter ve araba modelleri (CC0)
+│   ├── resimler/        bağlantı önizleme görseli (paylasim.jpg, index.html içindeki og:image)
 │   └── ogrenci/         ÖĞRENCİNİN GÖRSELLERİ (örnek: ornek-afis.png)
 └── src/
     ├── icerik/          ÖĞRENCİNİN DEĞİŞTİRECEĞİ LİSTELER
@@ -183,7 +184,7 @@ Birden çok binanın aynı etiketi varsa (KAFE, MAVİ YURT) ilki seçilir; kesin
 ## Tuşlar
 
 W A S D ya da oklar: yürü, sür · fare: kamera · Shift: koş · Boşluk: zıpla, el freni, geliş sahnesini geç · F: arabaya bin, in ·
-M: büyük harita · N: gündüz, gece · P: fotoğraf modu · G: grafik (düşük, normal, yüksek) · K: ses · R: nizamiyeye (ana görevde son kontrol noktasına) dön ·
+Esc: duraklat (`src/arayuz/Duraklat.tsx`) · M: büyük harita · N: gündüz, gece · P: fotoğraf modu · G: grafik (düşük, normal, yüksek) · K: ses · R: nizamiyeye (ana görevde son kontrol noktasına) dön ·
 H: tuş kartı ve konum · sol tık / F: saldır · sağ tık / V: blok, savuşturma, şarjlı atış · 1-4, Q: silah ·
 C: atılma · E: nizamiyede telefonu okut ya da sendeleyen düşmanı bitir · O: nizamiyede kendi telefonunu kameraya göster. Boş tuşlar: Y, U, I, J, L, Z, X, B. Tuşlar `src/arayuz/Arayuz.tsx` (`Tuslar`)
 ve `src/oyun/Denetim.tsx` içinde okunur; yeni bir oyun tuşunu `src/oyun/girdi.ts` içindeki `oyunTuslari` listesine de ekleyin.

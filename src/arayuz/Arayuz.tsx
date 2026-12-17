@@ -15,6 +15,7 @@ export const fotolar: Record<string, string> = {};
 for (const [yol, url] of Object.entries(fotoHam)) fotolar[yol.split('/').pop()!.replace(/\.[^.]+$/, '').toLowerCase()] = url;
 import { Radar } from './Radar';
 import { buyukHarf, gorevAl } from '../oyun/Gorevler';
+import { Duraklat } from './Duraklat';
 import { BuyukHarita } from './BuyukHarita';
 import { Konusma, QrIstem } from './QrGecis';
 import { INIS_SURESI, inisiAtla } from '../oyun/acilDurum';
@@ -251,7 +252,7 @@ function Yardim() {
         <dt>W A S D</dt><dd>yürü</dd>
         <dt>↑ ↓ / ← →</dt><dd>ileri, geri / dön</dd>
         <dt>Fare</dt><dd>ekrana tıkla, etrafa bak</dd>
-        <dt>Esc</dt><dd>fareyi serbest bırak</dd>
+        <dt>Esc</dt><dd>oyunu duraklat</dd>
         <dt>Shift</dt><dd>koş</dd>
         <dt>Boşluk</dt><dd>zıpla</dd>
         {savas && <><dt>Sol tık / F</dt><dd>saldır, ateş et</dd>
@@ -319,9 +320,11 @@ export function Arayuz() {
   const hayattaKal = useArayuz((s) => s.hayattaKal);
   const final = useKurtarma((s) => s.bolum === 'final'), mekikte = useKurtarma((s) => s.icerde);
   const fpsGoster = typeof location !== 'undefined' && location.search.includes('fps');
+  const durdu = useArayuz((s) => s.durdu);
   return (
-    <div className="arayuz">
+    <div className={`arayuz${durdu ? ' durdu' : ''}`}>
       <Tuslar />
+      <Duraklat tuslar={<Yardim />} />
       {faz === 'baslik' && <Baslik />}
       {faz === 'inis' && !foto && <div className="inis-perdesi" style={{ animationDuration: `${INIS_SURESI}s` }} role="status" aria-label="Uzay mekiği kampüse saldırıp iniyor" />}
       {faz === 'inis' && <button className="inis-atla" onClick={inisiAtla}><kbd>Boşluk</kbd>geç</button>}
