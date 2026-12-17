@@ -1,0 +1,64 @@
+# Katkılar ve lisanslar
+
+| Ne | Kaynak | Lisans |
+| --- | --- | --- |
+| Kampüs haritası (binalar, yollar, kapılar, alanlar) | © OpenStreetMap katkıda bulunanlar, Overpass API ile indirildi (`data/osm-raw.json`) | ODbL 1.0, https://www.openstreetmap.org/copyright |
+| Arazi yüksekliği (`data/terrarium-14-*.png`, 9 karo; oyunda `src/veri/arazi.json`) | Mapzen / Tilezen "Terrain Tiles" (Terrarium biçimi), AWS Open Data: `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{9536..9538}/{6131..6133}.png` | Açık veri; aşağıdaki kaynak gösterimi şartıyla (https://github.com/tilezen/joerd/blob/master/docs/attribution.md) |
+| İnsan modelleri ve animasyonları (`public/varliklar/karakter/`) | Kenney, "Mini Characters" 2.0, https://kenney.nl/assets/mini-characters | CC0 1.0 |
+| Araba modelleri (`public/varliklar/araba/`; oyunda `sedan.glb`, ötekiler genişletmek için hazır) | Kenney, "Car Kit" 3.1, https://kenney.nl/assets/car-kit | CC0 1.0 |
+| Örnek afiş (`public/ogrenci/ornek-afis.png`) | Bu proje için kodla çizildi (Barlow Condensed yazı tipiyle) | Oyunun koduyla aynı: MIT |
+| Yazı tipi: Barlow Condensed | Jeremy Tribby, Google Fonts; `@fontsource/barlow-condensed` paketi ile | SIL Open Font License 1.1 |
+| Kod kitaplıkları: three.js, react, react-three-fiber, drei, zustand, vite | npm | MIT |
+
+Oyunun kodu MIT lisanslıdır (`LICENSE`); varlıklar ve veri yukarıdaki kendi lisanslarıyla gelir.
+
+Oyunda kodla üretilenler (indirilmiş dosya yok): binalar ve pencere dokusu, yollar, çamlar, nizamiye,
+gökyüzü, deniz, radar, sesler, Türk bayrağı.
+
+Referans görüntüleri: `fotograflar/` klasöründeki sokak görünümü ekran görüntüleri ve tanıtım fotoğrafları
+yalnızca bakılarak (bina renkleri, kat sayıları, nizamiye) kullanıldı. Özgür lisanslı olmadıkları ve bazılarında
+tanınabilir kişiler bulunduğu için oyuna, depoya ve yayına girmezler. Oyunda görünen fotoğraf kartları yalnızca
+`kendi-fotograflar/` klasörüne konan, hakkı size ait fotoğraflardan oluşur (klasör yoksa kart yoktur).
+
+Bilerek kullanılmayanlar: üniversitenin logosu, gerçek kişiler (tek istisna: izin veren "Şahin Hoca"nın yalnızca adı), marka adları (kafeler yalnızca "Kafe" ve
+"Yemek" olarak etiketlenir), başka oyunlara ait ad, logo, yazı tipi, müzik ya da ses.
+
+## Öğrencilerin eklediği varlıklar
+
+Projeyi geliştiren öğrenci, eklediği her görseli, modeli ya da sesi bu dosyaya bir satır olarak yazar: ne olduğu,
+kaynağı ve lisansı. Kendi ürettiği görseller `public/ogrenci/` klasöründe durur ve ona aittir.
+
+| Ne | Kaynak | Lisans |
+| --- | --- | --- |
+| Çatışma kodu (`src/catisma/`) | Projenin sahibinin "NOVA RIFT" oyunundan TypeScript'e uyarlandı | MIT (oyunun koduyla aynı) |
+| Ölüm, savuşturma ve ışınlanma efektleri; silah isabet kıvılcımları ve ağır isabet (`vurus-turuncu`, `vurus-camgobegi`, `vurus-kritik`, yeniden boyandı) (`public/catisma/fx/`) | [pixelfx](https://github.com/patch-gg/pixelfx) (Patch) efektlerinden (impacts/hit-spark, impacts/crit-hit ve diğerleri) sprite sheet olarak dışa aktarıldı | MIT |
+| Telefon ve el modeli (`public/varliklar/telefon/`), silah ve el modelleri (`public/catisma/silahlar/`), Bozuk Güvenlik Robotu, Çılgın Çim Biçme Makinesi, Yürüyen Otomat ve Komutan Zevrak (`public/catisma/modeller/guvenlik-robotu.glb`, `cim-bicme.glb`, `otomat.glb`, `komutan.glb`) | Bu proje için Blender'da Python betikleriyle yapıldı (`modelleme/`) | MIT (oyunun koduyla aynı) |
+| Düşman modelleri `mars-runner.glb`, `mars-sentinel.glb`, `mars-titan.glb` (`public/catisma/modeller/`) | Projenin sahibinin sağladığı "Mars-Assets" paketi (NOVA RIFT'ten kopyalandı) | Projenin sahibine ait; kendi beyanıyla (2026-12-17) yayınlanır |
+
+## Yükseklik verisi için zorunlu kaynak gösterimi
+
+Arazi karoları Mapzen'in barındırdığı Terrain Tiles hizmetinden alınmıştır (Mapzen). Hizmetin istediği kaynak
+gösterimi, olduğu gibi:
+
+* ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736;
+* Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017;
+* Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich;
+* Canada terrain data contains information licensed under the Open Government Licence – Canada;
+* Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers;
+* Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration
+* Mexico terrain data source: INEGI, Continental relief, 2016;
+* New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved);
+* Norway terrain data © Kartverket;
+* United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved;
+* United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+
+Şile için karolar bu listedeki küresel kaynaklardan (SRTM / GMTED2010, kıyıda ETOPO1) ve Avrupa için EU-DEM'den türetilir.
+Oyunda veri yumuşatılmış, yolların, binaların ve meydanların altında düzlenmiştir (`scripts/arazi-uret.mjs`).
+
+## Kampüs açılışı ve QR geçişi
+
+Uzay gemisi, duman, alev, kıvılcım, mermi, ışın ve patlama efektleri ile sesleri proje içinde kodla üretildi (MIT). Geliş, komutan savaşı ve zafer müzikleri (`public/ses/inis-muzigi.mp3`, `komutan-muzigi.mp3`, `zafer-muzigi.mp3`) bu oyun için kodla yazılmış özgün parçalardır (`src/oyun/muzikUret.ts`, MIT); hazır kayıt ya da örnek ses içermez. Oyun kartının QR görseli [node-qrcode](https://github.com/soldair/node-qrcode) (MIT) ile üretildi. QR kodlar tarayıcıda [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0) ile okunur.
+
+Ana menüdeki low-poly kampüs çizimi, proje için sağlanan kampüs panoraması temel alınarak ImageGen ile üretildi.
+
+Archivo Black (Omnibus-Type) ve Inter (Rasmus Andersson), Fontsource paketleri üzerinden kullanılır. Her ikisi de SIL Open Font License 1.1 lisanslıdır.
