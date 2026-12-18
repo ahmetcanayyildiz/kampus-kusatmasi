@@ -1,6 +1,7 @@
 // Duraklatma ekranı (Esc). Çizim döngüsü (App.tsx, frameloop) ve ses motoru birlikte donar; devam edince her şey kaldığı yerden sürer.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { GRAFIK, grafikKaydet, useArayuz } from '../durum';
+import { grafikElleSecildi } from '../oyun/otomatikGrafik';
 import { fareyiBirak, fareyiKilitle, girdiTemizle, kilit } from '../oyun/girdi';
 import { sesAcik, sesAcKapat, sesDuraklat } from '../oyun/ses';
 
@@ -73,7 +74,7 @@ function Menu({ tuslar }: { tuslar: ReactNode }) {
           <button ref={ilk} className="baslik-bas" onClick={devamEt}>Devam et</button>
           <button className="baslik-bas" onClick={() => setTusAcik(!tusAcik)}>{tusAcik ? 'Tuşları gizle' : 'Tuşlar'}</button>
           <button className="baslik-bas" onClick={() => setSes(sesAcKapat())}>Ses: {ses ? 'açık' : 'kapalı'}</button>
-          <button className="baslik-bas" onClick={() => { const g = GRAFIK[grafik].sonraki; useArayuz.getState().ayarla({ grafik: g }); grafikKaydet(g); }}>Grafik: {GRAFIK[grafik].ad.toLocaleLowerCase('tr')}</button>
+          <button className="baslik-bas" onClick={() => { grafikElleSecildi(); const g = GRAFIK[grafik].sonraki; useArayuz.getState().ayarla({ grafik: g }); grafikKaydet(g); }}>Grafik: {GRAFIK[grafik].ad.toLocaleLowerCase('tr')}</button>
           <button className="baslik-bas" onBlur={() => setEmin(false)} onClick={() => (emin ? location.reload() : setEmin(true))}>{emin ? 'Emin misin? İlerleme silinir' : 'Ana menü'}</button>
         </div>
         <p><kbd>Esc</kbd> devam et</p>

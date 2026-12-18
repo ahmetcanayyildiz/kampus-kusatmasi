@@ -52,50 +52,58 @@ export function CatismaHUD() {
     const bitir = q('.ca-bitir'), arena = q('.ca-arena'), hk = q('.ca-hk'), slotlar = el.querySelectorAll<HTMLElement>('.ca-slot');
     const atilma = el.querySelectorAll<HTMLElement>('.ca-atilma i');
     let son = '';
+    // Her karede yalnızca değişen değerler yazılır: aynı değeri yeniden yazmak da tarayıcıya stil ve yerleşimi
+    // yeniden hesaplatır (kare hızı).
+    const onceki = new WeakMap<HTMLElement, Record<string, string>>();
+    const st = (e: HTMLElement, k: string, v: string) => {
+      let m = onceki.get(e); if (!m) onceki.set(e, (m = {}));
+      if (m[k] !== v) { m[k] = v; e.style.setProperty(k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()), v); }
+    };
+    const tx = (e: HTMLElement, v: string) => { if (e.textContent !== v) e.textContent = v; };
     const ciz = () => {
       id = requestAnimationFrame(ciz);
       const h = catismaHud;
-      el.style.display = h.hazir ? '' : 'none';
+      st(el, 'display', h.hazir ? '' : 'none');
       if (!h.hazir) return;
-      can.style.transform = `scaleX(${h.can / h.maksCan})`;
-      canYazi.textContent = String(Math.ceil(h.can));
+      st(can, 'transform', `scaleX(${h.can / h.maksCan})`);
+      tx(canYazi, String(Math.ceil(h.can)));
       el.classList.toggle('ca-az', h.can / h.maksCan < 0.3);
-      enerji.style.transform = `scaleX(${h.enerji / h.maksEnerji})`;
-      enerjiYazi.textContent = String(Math.floor(h.enerji));
+      st(enerji, 'transform', `scaleX(${h.enerji / h.maksEnerji})`);
+      tx(enerjiYazi, String(Math.floor(h.enerji)));
       // X isabet işareti: vuruşta büyük çıkıp hızla küçülür; öldürmede kırmızı ve daha büyük
       const vx = Math.max(h.vurusIsareti, h.oldurmeIsareti);
-      vurusX.style.opacity = vx > 0 ? String(Math.min(1, vx * 1.6)) : '0';
-      vurusX.style.transform = `translate(-50%, -50%) rotate(45deg) scale(${(h.oldurmeIsareti > 0 ? 1.45 : 1) * (0.85 + vx * 0.5)})`;
+      st(vurusX, 'opacity', vx > 0 ? String(Math.min(1, vx * 1.6)) : '0');
+      st(vurusX, 'transform', `translate(-50%, -50%) rotate(45deg) scale(${(h.oldurmeIsareti > 0 ? 1.45 : 1) * (0.85 + vx * 0.5)})`);
       vurusX.classList.toggle('ca-vurus-oldurme', h.oldurmeIsareti > 0);
       nisan.classList.toggle('ca-isabet', h.isabet > 0);
       nisan.classList.toggle('ca-oldurdu', h.olumIsabet > 0);
       nisan.classList.toggle('ca-blok', h.blok);
-      hasar.style.opacity = String(Math.min(1, h.hasar));
-      bayil.style.opacity = String(h.bayildi);
-      bayil.style.display = h.bayildi > 0 ? '' : 'none';
-      gosterge.style.visibility = h.gostergeAd && h.gosterge > 0.01 ? 'visible' : 'hidden';
-      gostergeI.style.transform = `scaleX(${h.gosterge})`;
-      gostergeB.textContent = h.asiri ? 'AŞIRI ISINDI' : h.gostergeAd;
+      st(hasar, 'opacity', String(Math.min(1, h.hasar)));
+      st(bayil, 'opacity', String(h.bayildi));
+      st(bayil, 'display', h.bayildi > 0 ? '' : 'none');
+      st(gosterge, 'visibility', h.gostergeAd && h.gosterge > 0.01 ? 'visible' : 'hidden');
+      st(gostergeI, 'transform', `scaleX(${h.gosterge})`);
+      tx(gostergeB, h.asiri ? 'AŞIRI ISINDI' : h.gostergeAd);
       gosterge.classList.toggle('ca-dolu', h.gostergeAd === 'ŞARJ' && h.gosterge >= 1);
       gosterge.classList.toggle('ca-asiri', h.asiri);
       const d = `${h.derece}${h.dereceAd}`;
-      if (d !== son) { son = d; derece.textContent = h.derece; dereceAd.textContent = h.dereceAd; derece.parentElement!.dataset.d = h.derece; }
-      stil.style.transform = `scaleX(${h.stil / 100})`;
-      puan.textContent = h.puan.toLocaleString('tr-TR');
-      seri.style.visibility = h.seri >= 2 ? 'visible' : 'hidden';
-      seriB.textContent = `${h.seri} SERİ · ×${h.carpan.toFixed(1)}`;
-      seriI.style.transform = `scaleX(${h.seriKalan})`;
-      bitir.style.display = h.bitirici ? '' : 'none';
+      if (d !== son) { son = d; tx(derece, h.derece); tx(dereceAd, h.dereceAd); derece.parentElement!.dataset.d = h.derece; }
+      st(stil, 'transform', `scaleX(${h.stil / 100})`);
+      tx(puan, h.puan.toLocaleString('tr-TR'));
+      st(seri, 'visibility', h.seri >= 2 ? 'visible' : 'hidden');
+      tx(seriB, `${h.seri} SERİ · ×${h.carpan.toFixed(1)}`);
+      st(seriI, 'transform', `scaleX(${h.seriKalan})`);
+      st(bitir, 'display', h.bitirici ? '' : 'none');
       slotlar.forEach((s, i) => s.classList.toggle('ca-secili', i === h.silah));
       atilma.forEach((a, i) => a.classList.toggle('ca-dolu', i < h.atilmaSarj));
       if (h.hk) {
-        arena.style.display = 'none';
-        hk.style.display = '';
-        hk.textContent = h.hk.nefes > 0 ? `NEFES AL · ${Math.ceil(h.hk.nefes)} · DALGA ${h.hk.dalga + 1} GELİYOR` : `HAYATTA KAL · DALGA ${h.hk.dalga} · KALAN ${h.arena?.kalan ?? 0} · ${sureYaz(h.hk.sure)}`;
+        st(arena, 'display', 'none');
+        st(hk, 'display', '');
+        tx(hk, h.hk.nefes > 0 ? `NEFES AL · ${Math.ceil(h.hk.nefes)} · DALGA ${h.hk.dalga + 1} GELİYOR` : `HAYATTA KAL · DALGA ${h.hk.dalga} · KALAN ${h.arena?.kalan ?? 0} · ${sureYaz(h.hk.sure)}`);
       } else {
-        hk.style.display = 'none';
-        if (h.arena) { arena.style.display = ''; arena.textContent = `${h.arena.ad.toLocaleUpperCase('tr')} · DALGA ${h.arena.toplam ? `${h.arena.dalga}/${h.arena.toplam}` : h.arena.dalga} · KALAN ${h.arena.kalan}`; }
-        else arena.style.display = 'none';
+        st(hk, 'display', 'none');
+        if (h.arena) { st(arena, 'display', ''); tx(arena, `${h.arena.ad.toLocaleUpperCase('tr')} · DALGA ${h.arena.toplam ? `${h.arena.dalga}/${h.arena.toplam}` : h.arena.dalga} · KALAN ${h.arena.kalan}`); }
+        else st(arena, 'display', 'none');
       }
     };
     ciz();

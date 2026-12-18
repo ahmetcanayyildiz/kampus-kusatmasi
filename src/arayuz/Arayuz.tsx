@@ -3,6 +3,7 @@ import { useIc, binadanCik } from '../ic/gecis';
 // Ekran üstü arayüz: başlık ekranı, radar, görev kutusu, afişler, yardım, büyük harita, foto modu
 import { useEffect, useState } from 'react';
 import { GRAFIK, grafikKaydet, oyun, useArayuz } from '../durum';
+import { grafikElleSecildi } from '../oyun/otomatikGrafik';
 import { girdiTemizle, fareyiBirak } from '../oyun/girdi';
 import { binalar, kenaraUzaklik, nizamiye, yerBul } from '../veri';
 import { yuk } from '../arazi';
@@ -90,7 +91,7 @@ function Tuslar() {
         case 'KeyK': { const acik = sesAcKapat(); A.afisGoster({ tur: 'bilgi', ust: 'SES', baslik: acik ? 'AÇIK' : 'KAPALI' }, 1200); break; }
         case 'KeyP': A.ayarla({ foto: !A.foto, buyukHarita: false, yardim: false }); break;
         case 'KeyH': A.ayarla({ yardim: !A.yardim }); break;
-        case 'KeyG': { const g = GRAFIK[A.grafik].sonraki; A.ayarla({ grafik: g }); grafikKaydet(g); A.afisGoster({ tur: 'bilgi', ust: 'GRAFİK', baslik: GRAFIK[g].ad, alt: GRAFIK[g].aciklama }, 1800); break; }
+        case 'KeyG': { grafikElleSecildi(); const g = GRAFIK[A.grafik].sonraki; A.ayarla({ grafik: g }); grafikKaydet(g); A.afisGoster({ tur: 'bilgi', ust: 'GRAFİK', baslik: GRAFIK[g].ad, alt: GRAFIK[g].aciklama }, 1800); break; }
         case 'Escape': A.ayarla({ buyukHarita: false, foto: false, yardim: false }); break;
       }
     };
@@ -115,10 +116,15 @@ function Katkilar() {
           <dt>Modeller</dt>
           <dd>Binalar, bitkiler, spor sahaları ve diğer modeller Three.js ile üretildi. Dış mekân için Mayıs 2016 tarihli Google Street View görüntülerinden yararlanıldı.</dd>
           <dt>Yazı tipi</dt>
-          <dd>Archivo Black ve Inter (SIL Open Font License 1.1)</dd>
+          <dd>Archivo Black, Inter ve Dancing Script (SIL Open Font License 1.1)</dd>
           <dt>Kod</dt>
           <dd>three.js, React, react-three-fiber, drei, zustand, Vite (MIT). Oyunun kodu MIT lisanslıdır; ayrıntılar LICENSE ve CREDITS.md dosyalarında.</dd>
         </dl>
+        <div className="katki-imza">
+          <p className="katki-imza-ad">Ahmet Can Ayyıldız</p>
+          <svg className="katki-imza-cizgi" viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16 C 60 4, 120 22, 180 12 S 270 6, 296 10" /></svg>
+          <p className="katki-imza-alt">Tasarım ve geliştirme</p>
+        </div>
         <span>Kapatmak için bir tuşa basın</span>
       </div>
     </div>

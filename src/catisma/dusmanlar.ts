@@ -9,6 +9,10 @@ import { Istatistik, sonum, aciSonum, type Olaylar, type Hedef, type HasarBilgi,
 import type { AtesOpts } from './mermiler';
 import type { ParlamaHavuzu } from './efektler';
 
+/** Düşmanlar gölge haritasına çizilsin mi? Düşük grafikte kapalı: her düşman parçası gölge için bir kez daha çizilir.
+ *  Kapalıyken her düşmanın altına tek çizimlik yuvarlak bir taban gölgesi konur (DusmanHavuzu). */
+let dusmanGolgesi = true;
+
 export interface YzBaglam {
   oyuncu: THREE.Vector3;       // ayak
   gogus: THREE.Vector3;
@@ -36,6 +40,8 @@ export class Dusman {
   itme = new THREE.Vector3();
   yon = 0; hedefYon = 0;
   aktif = false; dusuyor = false;
+  private golgeli: THREE.Object3D[] = [];
+  golgeAyarla(acik: boolean) { for (const o of this.golgeli) o.castShadow = acik; }
   tip: DusmanTipi; yz: YzAyar;
   yaricap: number; yerde: boolean; suzulme: number; nisanYuk = 0;
   ist: Istatistik;
@@ -81,6 +87,8 @@ export class Dusman {
     this.kok.add(this.gorsel);
     if (gltf) this.glbKur(gltf);
     else this.kitKur(t.kit ?? YEDEK_KIT[tur] ?? 'dron');
+    this.gorsel.traverse((o) => { if ((o as THREE.Mesh).isMesh && o.castShadow) this.golgeli.push(o); });
+    this.golgeAyarla(dusmanGolgesi);
     this.ist = new Istatistik(olaylar, t.can, 0, 'dusman');
     this.fitilSure = t.yz.patlama?.fitil ?? 0.55;
     const ben = this;
@@ -116,7 +124,7 @@ export class Dusman {
         const c = new THREE.MeshLambertMaterial({
           name: st.name, map: st.map ?? null, color: st.map ? 0xffffff : st.color, transparent: st.transparent, opacity: st.opacity,
           emissive: st.emissive ?? 0x000000, emissiveMap: st.emissiveMap ?? null, emissiveIntensity: st.emissiveIntensity ?? 1,
-          flatShading: !st.map,
+          flatShading: !st.map, vertexColors: st.vertexColors, // parcaBirlestir.ts renkleri köşelere yazar
         });
         // komutan koyu odada seçilsin: kendi renginden hafif ışık
         if (this.tur === 'komutan' && c.emissive.getHex() === 0) c.emissive.copy(c.color).multiplyScalar(0.32);
@@ -571,8 +579,23 @@ export class DusmanHavuzu {
   havuz: Dusman[] = [];
   olduren = 0;
   constructor(private sahne: THREE.Object3D, private olaylar: Olaylar, private modeller: Modeller, private kaydet: (h: Hedef) => void, private sil: (h: Hedef) => void,
-    private yerY: (x: number, z: number) => number, private enCok = CATISMA.enCokDusman) {}
+    private yerY: (x: number, z: number) => number, private enCok = CATISMA.enCokDusman) { this.taban = this.tabanKur(); }
   get aktifSayi() { let n = 0; for (const e of this.havuz) if (e.aktif) n++; return n; }
+  /** Gölge haritası kapalıyken düşmanların altındaki yuvarlak gölgeler: hepsi tek çizim */
+  private taban: THREE.InstancedMesh;
+  private tabanKur() {
+    const m = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 20).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), this.enCok);
+    m.frustumCulled = false; m.visible = false; m.renderOrder = 1;
+    this.sahne.add(m);
+    return m;
+  }
+  private tabanM = new THREE.Matrix4();
+  private tabanS = new THREE.Vector3();
+  private tabanQ = new THREE.Quaternion();
+  private tabanP = new THREE.Vector3();
+  /** Düşük grafikte düşman gölgelerini kapatır (src/catisma/Catisma.tsx çağırır). */
+  golgeAyarla(acik: boolean) { dusmanGolgesi = acik; for (const e of this.havuz) e.golgeAyarla(acik); }
   private al(tur: DusmanTurAdi) {
     let e = this.havuz.find((x) => !x.aktif && x.tur === tur);
     if (!e && this.havuz.filter((x) => x.aktif).length < this.enCok) {
@@ -624,6 +647,23 @@ export class DusmanHavuzu {
         a.konum.x -= dx * it; a.konum.z -= dz * it; b.konum.x += dx * it; b.konum.z += dz * it;
       }
     }
+    // taban gölgeleri
+    let n = 0;
+    if (!dusmanGolgesi) {
+      for (const e of l) {
+        if (!e.aktif || !e.kok.visible || !e.gorsel.visible || n >= this.enCok) continue;
+        const r = e.yaricap * 1.15 * (e.ist.oldu ? 0.7 : 1);
+        this.tabanP.set(e.konum.x, this.yerY(e.konum.x, e.konum.z) + 0.05, e.konum.z);
+        this.tabanS.set(r, 1, r);
+        this.taban.setMatrixAt(n++, this.tabanM.compose(this.tabanP, this.tabanQ, this.tabanS));
+      }
+    }
+    this.taban.count = n;
+    this.taban.visible = n > 0;
+    if (n > 0) this.taban.instanceMatrix.needsUpdate = true;
   }
-  dispose() { for (const e of this.havuz) e.dispose(); this.havuz.length = 0; }
+  dispose() {
+    for (const e of this.havuz) e.dispose(); this.havuz.length = 0;
+    this.taban.removeFromParent(); this.taban.geometry.dispose(); (this.taban.material as THREE.Material).dispose(); this.taban.dispose();
+  }
 }

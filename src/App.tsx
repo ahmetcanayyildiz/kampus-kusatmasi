@@ -18,6 +18,7 @@ import { TelefonEli } from './oyun/TelefonEli';
 import { Denetim, GOZ_ACISI } from './oyun/Denetim';
 import { Gorevler } from './oyun/Gorevler';
 import { FotoKaydet } from './oyun/FotoKaydet';
+import { OtomatikGrafik, grafikElleSecildi } from './oyun/otomatikGrafik';
 import { Catisma } from './catisma/Catisma';
 import { GRAFIK, oyun, useArayuz } from './durum';
 import { Arayuz } from './arayuz/Arayuz';
@@ -41,6 +42,7 @@ export default function App() {
     // test ve hata ayıklama için
     (window as unknown as Record<string, unknown>).__oyun = {
       oyun, ic: {...gecis,...yerlesim,katKur}, arayuz: useArayuz, veri, arazi, carpisma, kurtarma, gorevMuzigi,
+      otomatikGrafigiKapat: grafikElleSecildi,
       isinla: (x: number, z: number, bakX?: number, bakZ?: number) => {
         gecis.sifirla();
         Object.assign(oyun.oyuncu, { x, z, y: 0, zy: arazi.yuk(x, z), vy: 0, hiz: 0, yerde: true });
@@ -77,6 +79,7 @@ export default function App() {
         {/* çatışma Denetim'den sonra çalışmalı (kamera sarsıntısı) */}
         <Catisma />
         <FotoKaydet />
+        <OtomatikGrafik />
         <DurakKaresi />
       </Canvas>
       <Arayuz />

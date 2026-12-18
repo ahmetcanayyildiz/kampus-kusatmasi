@@ -84,14 +84,18 @@ export function Gok() {
     const c = l.shadow.camera;
     c.left = -yari; c.right = yari; c.top = yari; c.bottom = -yari; c.near = 10; c.far = 900;
     c.updateProjectionMatrix();
-    l.shadow.mapSize.set(GRAFIK[grafik].golge, GRAFIK[grafik].golge);
+    const boy = GRAFIK[grafik].golge || 512; // 0: gölge kapalı (ışık castShadow almaz)
+    l.shadow.mapSize.set(boy, boy);
     l.shadow.map?.dispose();
     (l.shadow as unknown as { map: null }).map = null;
     l.shadow.bias = -0.0004;
     l.shadow.normalBias = yakinda ? 0.06 : 0.5;
+    sonGolge.current.k = -1; // yeni harita ilk karede çizilsin
   }, [yakinda, grafik]);
 
   const golgeSayac = useRef(0);
+  /** Gölge haritası en son hangi ışık yerinde ve gece oranında çizildi */
+  const sonGolge = useRef({ x: NaN, y: NaN, z: NaN, k: -1 });
   useFrame(({ gl }) => {
     kubbe.current?.position.copy(camera.position);
     const l = isik.current, h = ortam.current;
@@ -122,13 +126,21 @@ export function Gok() {
     // patlamalar çevreyi kısa süre turuncuya boyar (ek ışık kaynağı yok)
     const alev = patlamaEtkisi.isik * k;
     if (alev > 0.01) { h.color.lerp(ALEV, alev * 0.45); h.groundColor.lerp(ALEV, alev * 0.6); h.intensity += alev * 1.1; }
-    // başlıkta ve giriş uçuşunda gölge bütün kampüsü kaplar ve sahne durağandır: haritayı her karede değil 20 karede bir yenile
-    if (yakinda) gl.shadowMap.autoUpdate = true;
-    else { gl.shadowMap.autoUpdate = false; if (golgeSayac.current++ % 20 === 0) gl.shadowMap.needsUpdate = true; }
     let fx = 0, fz = 20, fy = 38;
     if (yakinda) {
       const o = oyun.oyuncu;
       fx = Math.round(o.x / 4) * 4; fz = Math.round(o.z / 4) * 4; fy = Math.round(kurtarma.icerde ? o.zy : yerY(fx, fz));
+    }
+    // Gölge haritası her karede değil, gerektiğinde çizilir (kampüs durağandır):
+    // - başlıkta ve giriş uçuşunda 20 karede bir;
+    // - oyunda ışık kaydığında ya da gece/gündüz değiştiğinde hemen, yoksa Normal ve Yüksek'te her karede (düşmanlar gölge atar),
+    //   Düşük'te 3 karede bir (düşmanların gölgesi haritada değil, altlarındaki yuvarlak gölgededir: src/catisma/dusmanlar.ts).
+    gl.shadowMap.autoUpdate = false;
+    const sg = sonGolge.current;
+    const aralik = !yakinda ? 20 : GRAFIK[useArayuz.getState().grafik].dusmanGolgesi ? 1 : 3;
+    if (fx !== sg.x || fy !== sg.y || fz !== sg.z || Math.abs(k - sg.k) > 0.001 || ++golgeSayac.current >= aralik) {
+      gl.shadowMap.needsUpdate = true;
+      golgeSayac.current = 0; sg.x = fx; sg.y = fy; sg.z = fz; sg.k = k;
     }
     l.target.position.set(fx, fy, fz);
     l.position.set(fx + yon.x * 420, fy + yon.y * 420, fz + yon.z * 420);
@@ -141,7 +153,7 @@ export function Gok() {
         <sphereGeometry args={[5200, 24, 12]} />
       </mesh>
       <hemisphereLight ref={ortam} />
-      <directionalLight ref={isik} castShadow />
+      <directionalLight ref={isik} castShadow={GRAFIK[grafik].golge > 0} />
     </>
   );
 }

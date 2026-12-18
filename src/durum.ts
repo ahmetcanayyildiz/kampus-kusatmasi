@@ -6,16 +6,19 @@ import { yuk } from './arazi';
 export type Faz = 'baslik' | 'gecis' | 'oyun' | 'inis';
 export type GorevDurum = 'bekliyor' | 'suruyor' | 'tamam' | 'basarisiz';
 
-/** Grafik kalitesi. Laboratuvar bilgisayarları için oyun en hafif ayarla başlar; G tuşu bir üst ayara geçer. */
-export type Grafik = 'dusuk' | 'normal' | 'yuksek';
-export const GRAFIK: Record<Grafik, { ad: string; aciklama: string; dpr: number | [number, number]; golge: number; sonraki: Grafik }> = {
-  dusuk: { ad: 'DÜŞÜK', aciklama: 'En hızlısı: düşük çözünürlük, yumuşak gölgeler', dpr: 0.75, golge: 1024, sonraki: 'normal' },
-  normal: { ad: 'NORMAL', aciklama: 'Tam çözünürlük', dpr: 1, golge: 2048, sonraki: 'yuksek' },
-  yuksek: { ad: 'YÜKSEK', aciklama: 'Keskin ekranlarda tam çözünürlük, keskin gölgeler', dpr: [1, 2], golge: 4096, sonraki: 'dusuk' },
+/** Grafik kalitesi. Laboratuvar bilgisayarları için oyun "Düşük" ayarla başlar; G tuşu bir üst ayara geçer.
+ *  Kare hızı düşerse oyun ayarı kendisi bir basamak indirir (src/oyun/otomatikGrafik.ts); en alttaki "En düşük" gölgesizdir.
+ *  golge: gölge haritasının boyu (0: gölge yok). dusmanGolgesi: düşmanlar gölge haritasına çizilir mi (yoksa yuvarlak taban gölgesi). */
+export type Grafik = 'enDusuk' | 'dusuk' | 'normal' | 'yuksek';
+export const GRAFIK: Record<Grafik, { ad: string; aciklama: string; dpr: number | [number, number]; golge: number; dusmanGolgesi: boolean; sonraki: Grafik; alti: Grafik | null }> = {
+  enDusuk: { ad: 'EN DÜŞÜK', aciklama: 'Zayıf bilgisayarlar için: gölgesiz, en düşük çözünürlük', dpr: 0.6, golge: 0, dusmanGolgesi: false, sonraki: 'dusuk', alti: null },
+  dusuk: { ad: 'DÜŞÜK', aciklama: 'Hızlı: düşük çözünürlük, yumuşak gölgeler', dpr: 0.75, golge: 1024, dusmanGolgesi: false, sonraki: 'normal', alti: 'enDusuk' },
+  normal: { ad: 'NORMAL', aciklama: 'Tam çözünürlük', dpr: 1, golge: 2048, dusmanGolgesi: true, sonraki: 'yuksek', alti: 'dusuk' },
+  yuksek: { ad: 'YÜKSEK', aciklama: 'Keskin ekranlarda tam çözünürlük, keskin gölgeler', dpr: [1, 2], golge: 4096, dusmanGolgesi: true, sonraki: 'enDusuk', alti: 'normal' },
 };
 const GRAFIK_ANAHTAR = 'sile-hikayeleri-grafik';
 const ilkGrafik = (): Grafik => {
-  try { const g = localStorage.getItem(GRAFIK_ANAHTAR); if (g === 'dusuk' || g === 'normal' || g === 'yuksek') return g; } catch { /* gizli pencere */ }
+  try { const g = localStorage.getItem(GRAFIK_ANAHTAR); if (g === 'enDusuk' || g === 'dusuk' || g === 'normal' || g === 'yuksek') return g; } catch { /* gizli pencere */ }
   return 'dusuk';
 };
 export const grafikKaydet = (g: Grafik) => { try { localStorage.setItem(GRAFIK_ANAHTAR, g); } catch { /* gizli pencere */ } };

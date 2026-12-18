@@ -7,6 +7,7 @@ import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-ext-500.css';
 import '@fontsource/inter/latin-700.css';
 import '@fontsource/inter/latin-ext-700.css';
+import '@fontsource/dancing-script/latin-700.css'; // Katkılar ekranındaki imza (Türkçe ı bu kümede)
 import './stil.css';
 import App from './App';
 

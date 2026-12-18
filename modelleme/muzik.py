@@ -1,4 +1,4 @@
-# WAV → public/ses/<aynı ad>.mp3 (parçaları src/oyun/muzikUret.ts üretir: inis, komutan, zafer)
+# WAV → public/ses/<aynı ad>.mp3 (parçaları src/oyun/muzikUret.ts üretir: inis, hikaye, savas, komutan, zafer)
 # Çalıştır: "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P modelleme/muzik.py -- inis-muzigi.wav
 import os
 import sys

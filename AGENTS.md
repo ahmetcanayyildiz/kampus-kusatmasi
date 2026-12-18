@@ -24,12 +24,16 @@ Kampüsün binaları ve yolları OpenStreetMap verisinden, yamaçlar gerçek yü
    H tuşuyla açılan kartta kare/sn yazar. Bir değişiklikten sonra Düşük ayarda 50 kare/sn'nin altına düşmeyin.
    Çok sayıda aynı nesne için `InstancedMesh` ya da birleştirilmiş geometri kullanın; her karede yeni nesne
    (`new THREE.Vector3()` gibi) oluşturmayın; gölge atan ikinci bir ışık eklemeyin.
+   Kare hızı düşerse oyun grafiği kendisi bir basamak indirir, en alttaki "En düşük" gölgesizdir (`src/oyun/otomatikGrafik.ts`).
+   Gölge haritası her karede değil gerektiğinde çizilir (`src/dunya/Gok.tsx`); Düşük ve En düşük'te düşmanlar gölge haritasına
+   girmez, altlarına tek çizimlik yuvarlak gölge konur. Yeni bir düşman modeli eklerken parça sayısına bakın: aynı renkli parçalar
+   yüklenirken birleştirilir (`src/catisma/parcaBirlestir.ts`), ama dokulu ve parlayan her parça ayrı çizilir.
 4. **Çatışma yalnızca robot ve yaratıklarla.** 2026-12-17'de oyuna çatışma eklendi (`src/catisma/`, NOVA RIFT
    projesinden uyarlandı); hikâyede ve Hayatta Kal'da vardır, gezi modunda yoktur. Düşmanlar yalnızca robot ve yaratıklardır; insan karakterler
    (öğrenciler, yayalar) hiçbir zaman hedef olmaz ve zarar görmez.
 5. **Marka yok, gerçek kişi yok.** Marka adı ya da logosu (kafeler yalnızca "Kafe", "Yemek"), üniversitenin logosu,
    gerçek bir kişinin adı ya da yüzü oyuna girmez. Tek istisna: "Okulu Kurtar" görevindeki "Şahin Hoca" gerçek bir hocadır ve
-   adının kullanılmasına izin vermiştir (proje sahibinin beyanı, 2026-12-17); yüzü, soyadı ve fotoğrafı eklenmez. Başka oyunların adları, logoları, karakterleri, müzikleri ve sesleri kullanılmaz.
+   adının kullanılmasına izin vermiştir (proje sahibinin beyanı, 2026-12-17); yüzü, soyadı ve fotoğrafı eklenmez. Katkılar ekranının altındaki imza (Ahmet Can Ayyıldız) oyunu yapan öğrencinindir; silinmez. Başka oyunların adları, logoları, karakterleri, müzikleri ve sesleri kullanılmaz.
 6. **Kaynak gösterimi kalır.** Ekranın sağ altındaki "© OpenStreetMap katkıda bulunanlar · Yükseklik: Mapzen Terrain Tiles"
    yazısı ve başlık ekranındaki "Katkılar" ekranı silinmez, gizlenmez.
 7. **Üretilmiş dosyaları elle değiştirmeyin:** `src/veri/kampus.json` ve `src/veri/arazi.json` betiklerle üretilir.
@@ -58,7 +62,7 @@ kampus-kusatmasi/
 ├── modeller/            isteğe bağlı: nizamiye.glb (varsa kodla kurulan kapının yerine kullanılır)
 ├── modelleme/           Blender betikleri: silah ve düşman modellerini üretir, müziği MP3'e çevirir (oyuna girmez)
 ├── public/
-│   ├── ses/             geliş, komutan ve zafer müzikleri (src/oyun/muzikUret.ts ile üretildi)
+│   ├── ses/             geliş, hikâye, savaş, komutan ve zafer müzikleri (src/oyun/muzikUret.ts ile üretildi)
 │   ├── varliklar/       Kenney karakter modeli (güvenlik görevlisi, CC0) ve telefon modeli
 │   ├── resimler/        bağlantı önizleme görseli (paylasim.jpg, index.html içindeki og:image)
 │   └── ogrenci/         ÖĞRENCİNİN GÖRSELLERİ (örnek: ornek-afis.png)
@@ -171,7 +175,7 @@ Birden çok binanın aynı etiketi varsa (KAFE, MAVİ YURT) ilki seçilir; kesin
 ## Tuşlar
 
 W A S D ya da oklar: yürü · fare: kamera · Shift: koş · Boşluk: zıpla, geliş sahnesini geç ·
-Esc: duraklat (`src/arayuz/Duraklat.tsx`) · M: büyük harita · N: gündüz, gece · P: fotoğraf modu · G: grafik (düşük, normal, yüksek) · K: ses · R: nizamiyeye (ana görevde son kontrol noktasına) dön ·
+Esc: duraklat (`src/arayuz/Duraklat.tsx`) · M: büyük harita · N: gündüz, gece · P: fotoğraf modu · G: grafik (en düşük, düşük, normal, yüksek) · K: ses · R: nizamiyeye (ana görevde son kontrol noktasına) dön ·
 H: tuş kartı ve konum · sol tık / F: saldır · sağ tık / V: blok, savuşturma, şarjlı atış · 1-4, Q: silah ·
 C: atılma · E: nizamiyede telefonu okut ya da sendeleyen düşmanı bitir · O: nizamiyede kendi telefonunu kameraya göster. Boş tuşlar: Y, U, I, J, L, Z, X, B. Tuşlar `src/arayuz/Arayuz.tsx` (`Tuslar`)
 ve `src/oyun/Denetim.tsx` içinde okunur; yeni bir oyun tuşunu `src/oyun/girdi.ts` içindeki `oyunTuslari` listesine de ekleyin.

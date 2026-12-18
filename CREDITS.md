@@ -56,8 +56,8 @@ Oyunda veri yumuşatılmış, yolların, binaların ve meydanların altında dü
 
 ## Kampüs açılışı ve QR geçişi
 
-Uzay gemisi, duman, alev, kıvılcım, mermi, ışın ve patlama efektleri ile sesleri proje içinde kodla üretildi (MIT). Geliş, komutan savaşı ve zafer müzikleri (`public/ses/inis-muzigi.mp3`, `komutan-muzigi.mp3`, `zafer-muzigi.mp3`) bu oyun için kodla yazılmış özgün parçalardır (`src/oyun/muzikUret.ts`, MIT); hazır kayıt ya da örnek ses içermez. Oyun kartının QR görseli [node-qrcode](https://github.com/soldair/node-qrcode) (MIT) ile üretildi. QR kodlar tarayıcıda [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0) ile okunur.
+Uzay gemisi, duman, alev, kıvılcım, mermi, ışın ve patlama efektleri ile sesleri proje içinde kodla üretildi (MIT). Geliş, hikâye, savaş, komutan savaşı ve zafer müzikleri (`public/ses/inis-muzigi.mp3`, `hikaye-muzigi.mp3`, `savas-muzigi.mp3`, `komutan-muzigi.mp3`, `zafer-muzigi.mp3`) bu oyun için kodla yazılmış özgün parçalardır (`src/oyun/muzikUret.ts`, MIT); hazır kayıt ya da örnek ses içermez. Oyun kartının QR görseli [node-qrcode](https://github.com/soldair/node-qrcode) (MIT) ile üretildi. QR kodlar tarayıcıda [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0) ile okunur.
 
 Ana menüdeki low-poly kampüs çizimi, proje için sağlanan kampüs panoraması temel alınarak ImageGen ile üretildi. Bağlantı önizleme görseli (`public/resimler/paylasim.jpg`) bu çizimden kırpıldı.
 
-Archivo Black (Omnibus-Type) ve Inter (Rasmus Andersson), Fontsource paketleri üzerinden kullanılır. Her ikisi de SIL Open Font License 1.1 lisanslıdır.
+Archivo Black (Omnibus-Type), Inter (Rasmus Andersson) ve Katkılar ekranındaki imzada Dancing Script (Impallari Type), Fontsource paketleri üzerinden kullanılır. Üçü de SIL Open Font License 1.1 lisanslıdır.
