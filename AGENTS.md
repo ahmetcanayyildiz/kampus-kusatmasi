@@ -142,7 +142,7 @@ Dikdörtgen bir bina kurulur; çarpışma, radar, büyük harita ve ad tabelası
 `binalar.json` içindeki `gorunumler` adlarından biridir: akademik, dk, turuncu, mavi, bordo, yurt, lojman, sosyal, kafe, spor, diger.
 Boş bir yer seçin (yol, bina ve ağaç olmasın); yerini oyunda H kartındaki koordinatla bulun.
 Var olan bir OpenStreetMap binasının görünüşünü değiştirmek için `binalar.json` içindeki satırını düzenleyin
-(alanlar `README.md` dosyasında ve `src/veri.ts` içindeki `Gorunum` türünde açıklanır).
+(alanlar `GELISTIRME.md` dosyasında ve `src/veri.ts` içindeki `Gorunum` türünde açıklanır).
 
 ### Kendi görselinizle afiş: `src/icerik/afisler.ts`
 
