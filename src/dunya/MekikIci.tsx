@@ -54,10 +54,10 @@ function planDokusu() {
   g.fillStyle = '#04140e'; g.fillRect(0, 0, 1024, 512);
   g.strokeStyle = '#0d3d29'; g.lineWidth = 2;
   for (let i = 0; i <= 16; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, 512); g.moveTo(0, i * 64); g.lineTo(1024, i * 64); g.stroke(); }
-  const y = (m: string, yy: number, boy: number, renk: string, x = 60) => { g.font = `800 ${boy}px "Inter", Arial, sans-serif`; g.fillStyle = renk; g.textBaseline = 'middle'; g.fillText(m, x, yy); };
+  const y = (m: string, yy: number, boy: number, renk: string, x = 60, en = 1024 - 2 * x) => { g.font = `800 ${boy}px "Inter", Arial, sans-serif`; g.fillStyle = renk; g.textBaseline = 'middle'; g.fillText(m, x, yy, en); };
   y('İŞGAL PLANI', 74, 84, '#7dffac');
   for (const [i, [m, d, renk]] of ([['1. OTOPARKTA YER BUL', '3 SAATTİR SÜRÜYOR', '#ff9a5a'], ['2. YEMEKHANEYİ ELE GEÇİR', 'SIRA ÇOK UZUN', '#ff9a5a'], ['3. OBS ŞİFRESİNİ KIR', 'SİTE ÇÖKTÜ', '#ff6a5a'], ['4. DERSLERİ İPTAL ET', 'ÖĞRENCİLER SEVİNDİ', '#7dffac']] as const).entries()) {
-    y(m, 180 + i * 82, 52, '#d6ffe4'); y(d, 180 + i * 82, 34, renk, 660);
+    y(m, 180 + i * 82, 46, '#d6ffe4', 60, 600); y(d, 180 + i * 82, 32, renk, 680, 310);
   }
   g.strokeStyle = '#45ff96'; g.lineWidth = 8; g.strokeRect(6, 6, 1012, 500);
   return doku(c);

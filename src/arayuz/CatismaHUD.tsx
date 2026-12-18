@@ -94,7 +94,7 @@ export function CatismaHUD() {
         hk.textContent = h.hk.nefes > 0 ? `NEFES AL · ${Math.ceil(h.hk.nefes)} · DALGA ${h.hk.dalga + 1} GELİYOR` : `HAYATTA KAL · DALGA ${h.hk.dalga} · KALAN ${h.arena?.kalan ?? 0} · ${sureYaz(h.hk.sure)}`;
       } else {
         hk.style.display = 'none';
-        if (h.arena) { arena.style.display = ''; arena.textContent = `${h.arena.ad.toLocaleUpperCase('tr')} · DALGA ${h.arena.dalga}/${h.arena.toplam} · KALAN ${h.arena.kalan}`; }
+        if (h.arena) { arena.style.display = ''; arena.textContent = `${h.arena.ad.toLocaleUpperCase('tr')} · DALGA ${h.arena.toplam ? `${h.arena.dalga}/${h.arena.toplam}` : h.arena.dalga} · KALAN ${h.arena.kalan}`; }
         else arena.style.display = 'none';
       }
     };
@@ -139,7 +139,7 @@ export function CatismaHUD() {
             <div className="ca-sonuc-sayilar">
               <span><b>{sonuc.dalga}</b>dalga</span><span><b>{sonuc.yenilen}</b>yenilen</span><span><b>{sureYaz(sonuc.sure)}</b>süre</span>
             </div>
-            {sonuc.sira === 0 && <div className="ca-rekor">YENİ REKOR</div>}
+            {sonuc.sira === 0 && sonuc.puan > 0 && <div className="ca-rekor">YENİ REKOR</div>}
             <ol className="ca-liste">
               {sonuc.liste.map((s, i) => (
                 <li key={i} className={i === sonuc.sira ? 'ca-sen' : ''}><b>{s.puan.toLocaleString('tr-TR')}</b><span>dalga {s.dalga} · {s.yenilen} yenilen · {s.tarih}</span></li>

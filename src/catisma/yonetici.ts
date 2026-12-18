@@ -733,7 +733,7 @@ export class CatismaYoneticisi {
     if (this.hudT > 0.2) {
       this.hudT = 0;
       const a = this.arenalar.aktif;
-      h.arena = a ? { ad: a.ad, dalga: a.dalga + 1, toplam: a.sonsuz ? 0 : a.dalgalar.length, kalan: this.arenalar.kalan(a) } : null;
+      h.arena = a && !this.hk?.bitti ? { ad: a.ad, dalga: a.dalga + 1, toplam: a.sonsuz ? 0 : a.dalgalar.length, kalan: this.arenalar.kalan(a) } : null;
       h.hk = this.hk && !this.hk.bitti ? { dalga: (a?.dalga ?? 0) + 1, sure: this.hk.t, nefes: this.hk.nefes } : null;
       h.dusmanSayi = this.havuz.aktifSayi;
     }
