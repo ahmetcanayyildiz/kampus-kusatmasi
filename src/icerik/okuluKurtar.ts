@@ -52,14 +52,15 @@ export const okuluKurtar: KurtarmaGorevi = {
 
   sonMesaj: 'Aferin evlat, bütün derslerden geçtin.',
   tersKose: 'Yalnız devamsızlıktan kalmışsın, yaz okulunda görüşürüz.',
-  // [kod, ders, AKTS, harf notu]: bütün dersler hayalidir
+  // [kod, ders, AKTS, harf notu]: ders kodları ve AKTS'ler hayalidir. Final sahnesinin süresi 6 satıra göre ayarlı;
+  // ders adı yaklaşık 30 harfi geçerse kartta ikinci satıra kayar.
   transkript: [
-    ['UZY 101', 'Uzaylılara Giriş', 6, 'AA'],
-    ['KLÇ 204', 'Uygulamalı Enerji Kılıcı', 5, 'AA'],
-    ['OTP 112', 'Otoparkta Yer Bulma Teorisi', 4, 'AA'],
-    ['YRT 150', 'Final Haftasında Uykusuzluk', 3, 'AA'],
-    ['FZK 301', 'Mekik Fiziği', 6, 'AA'],
-    ['PRJ 499', 'Bitirme Projesi: Komutan', 6, 'AA'],
+    ['BİL 101', 'Programlamaya Giriş', 6, 'AA'],
+    ['BİL 102', 'C ile Programlama', 6, 'AA'],
+    ['BİL 201', 'Java ile Programlama', 6, 'AA'],
+    ['BİL 203', 'Veri Yapıları ve Algoritmalar', 7, 'AA'],
+    ['BİL 305', 'Veritabanı Sistemleri', 5, 'AA'],
+    ['BİL 499', 'Bitirme Projesi', 8, 'AA'],
   ],
   damga: 'DEVAMSIZ',
   kapanis: ['KAMPÜS KURTARILDI.', 'DÖNEM KURTARILAMADI.'],
