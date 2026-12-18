@@ -1,6 +1,6 @@
 // Oyun durumu: arayüz için zustand, her karede değişenler için düz nesne
 import { create } from 'zustand';
-import { baslangic, arabaBaslangic } from './veri';
+import { baslangic } from './veri';
 import { yuk } from './arazi';
 
 export type Faz = 'baslik' | 'gecis' | 'oyun' | 'inis';
@@ -70,9 +70,7 @@ export const useArayuz = create<Arayuz>((set) => ({
 /** Her karede değişen, React'e bağlı olmayan durum */
 export const oyun = {
   oyuncu: { x: baslangic.x, y: 0, zy: yuk(baslangic.x, baslangic.z), z: baslangic.z, vy: 0, yon: baslangic.yon, hiz: 0, yerde: true, anim: 'idle' as string, gorunur: false },
-  araba: { x: arabaBaslangic.x, y: yuk(arabaBaslangic.x, arabaBaslangic.z), z: arabaBaslangic.z, yon: arabaBaslangic.yon, hiz: 0, direksiyon: 0, egim: 0, yatis: 0 },
   kamera: { yaw: baslangic.yon, pitch: 0, zemin: yuk(baslangic.x, baslangic.z) },
-  arabada: false,
   hedef: null as null | { x: number; z: number },
   fps: 0,
   kareMs: 0,

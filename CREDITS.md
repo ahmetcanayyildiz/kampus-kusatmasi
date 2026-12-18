@@ -4,8 +4,7 @@
 | --- | --- | --- |
 | Kampüs haritası (binalar, yollar, kapılar, alanlar) | © OpenStreetMap katkıda bulunanlar, Overpass API ile indirildi (`data/osm-raw.json`) | ODbL 1.0, https://www.openstreetmap.org/copyright |
 | Arazi yüksekliği (`data/terrarium-14-*.png`, 9 karo; oyunda `src/veri/arazi.json`) | Mapzen / Tilezen "Terrain Tiles" (Terrarium biçimi), AWS Open Data: `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/{9536..9538}/{6131..6133}.png` | Açık veri; aşağıdaki kaynak gösterimi şartıyla (https://github.com/tilezen/joerd/blob/master/docs/attribution.md) |
-| İnsan modelleri ve animasyonları (`public/varliklar/karakter/`) | Kenney, "Mini Characters" 2.0, https://kenney.nl/assets/mini-characters | CC0 1.0 |
-| Araba modelleri (`public/varliklar/araba/`; oyunda `sedan.glb`, ötekiler genişletmek için hazır) | Kenney, "Car Kit" 3.1, https://kenney.nl/assets/car-kit | CC0 1.0 |
+| Güvenlik görevlisi modeli ve animasyonları (`public/varliklar/karakter/character-male-c.glb`) | Kenney, "Mini Characters" 2.0, https://kenney.nl/assets/mini-characters | CC0 1.0 |
 | Örnek afiş (`public/ogrenci/ornek-afis.png`) | Bu proje için kodla çizildi (Barlow Condensed yazı tipiyle) | Oyunun koduyla aynı: MIT |
 | Yazı tipi: Barlow Condensed | Jeremy Tribby, Google Fonts; `@fontsource/barlow-condensed` paketi ile | SIL Open Font License 1.1 |
 | Kod kitaplıkları: three.js, react, react-three-fiber, drei, zustand, vite | npm | MIT |

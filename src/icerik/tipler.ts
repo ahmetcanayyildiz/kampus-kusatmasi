@@ -42,18 +42,6 @@ export interface Gorev {
   sure?: number;
 }
 
-/** Konuşan bir öğrenci. Yolu tek noktaysa orada durur; birden çok noktaysa noktalar arasında gidip gelir. */
-export interface Kisi {
-  /** Konuşma kutusunda görünen ad */
-  ad: string;
-  /** Karakter modeli: 'female-a' ile 'female-f' arası ya da 'male-a' ile 'male-f' arası (public/varliklar/karakter/) */
-  model: string;
-  /** Yürüdüğü noktalar, [x, z] */
-  yol: [number, number][];
-  /** Oyuncu yanına gelince söylediği cümle */
-  soz: string;
-}
-
 /** Kendi görselinizle bir afiş panosu. Görsel public/ogrenci/ klasöründe durur. */
 export interface Afis {
   /** public/ogrenci/ içindeki dosyanın adı, örneğin 'afisim.png' (png, jpg ya da webp) */

@@ -653,7 +653,7 @@ export class CatismaYoneticisi {
 
     // dünya
     this.mermiler.guncelle(dt, this.mermiCarp);
-    this.yz.canli = canli && calisiyor && !oyun.arabada;
+    this.yz.canli = canli && calisiyor;
     this.havuz.guncelle(dt, this.yz, this.dusmanHareketi);
     this.arenalar.guncelle(dt, calisiyor && canli);
     this.gorev.guncelle(dt);

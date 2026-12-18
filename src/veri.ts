@@ -145,16 +145,6 @@ export const nizamiyeNokta = (u: number, v: number): Nokta => [
   nizamiye.z + nizamiye.ic[1] * u - nizamiye.ic[0] * v,
 ];
 
-function arabaYeri(): { x: number; z: number; yon: number } {
-  for (const u of [26, 32, 38, 20, 44]) for (const v of [8.2, -8.2, 10.5, -10.5]) {
-    const [x, z] = nizamiyeNokta(u, v);
-    if (binadanUzak(x, z, 4)) return { x, z, yon: nizamiyeYon };
-  }
-  const [x, z] = nizamiyeNokta(26, 8.2);
-  return { x, z, yon: nizamiyeYon };
-}
-export const arabaBaslangic = arabaYeri();
-
 const lmfHam = yerel(ayar.hedefLMF.lat, ayar.hedefLMF.lon);
 export const hedefLMF = enYakinYolNoktasi(lmfHam[0], lmfHam[1]);
 export const binaBul = (etiket: string) => binalar.find((b) => b.etiket === etiket.toLocaleUpperCase('tr'));

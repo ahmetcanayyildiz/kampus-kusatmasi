@@ -80,7 +80,6 @@ export const okuyucuSesi = (gecerli: boolean) => {
 export const mesajSesi = () => { nota(72, 0, 0.16, 0.2, 'square', 66); nota(72, 0.24, 0.16, 0.2, 'square', 66); nota(1175, 0.46, 0.16, 0.07, 'triangle'); nota(1568, 0.58, 0.34, 0.07, 'triangle'); };
 /** Enerji kalkanının çökmesi: inen uğultu */
 export const kalkanCokmeSesi = () => { nota(620, 0, 1.6, 0.12, 'sawtooth', 46); nota(1240, 0, 0.9, 0.05, 'square', 120); itkiSesi(1.8, 0.1, 0.45, 2200); };
-export const hopSesi = () => { nota(520, 0, 0.14, 0.05, 'sine', 820); };
 
 /** Yaklaşan motor ve itkinin yere yayılması için süzülmüş rüzgâr. */
 function itkiSesi(sure: number, tepe: number, guc: number, frekans: number) {

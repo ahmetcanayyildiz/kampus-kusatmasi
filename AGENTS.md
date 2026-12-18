@@ -6,7 +6,7 @@ geliştiren öğrenci de okuyabilsin diye Türkçe ve sade tutuldu. Bir değişi
 ## Bu proje ne?
 
 Işık Üniversitesi'nin Şile kampüsünde geçen, tarayıcıda oynanan, üçüncü şahıs kameralı bir açık dünya oyunu.
-Oyuncu nizamiyeden girer, kampüste yürür, arabaya biner, görev yapar.
+Oyuncu nizamiyeden girer, kampüste yürür, görev yapar.
 Kampüsün binaları ve yolları OpenStreetMap verisinden, yamaçlar gerçek yükseklik verisinden kodla üretilir; elle modelleme yoktur.
 
 - Kitaplıklar: Vite, React 19, TypeScript, three.js, react-three-fiber, drei, zustand.
@@ -26,14 +26,14 @@ Kampüsün binaları ve yolları OpenStreetMap verisinden, yamaçlar gerçek yü
    (`new THREE.Vector3()` gibi) oluşturmayın; gölge atan ikinci bir ışık eklemeyin.
 4. **Çatışma yalnızca robot ve yaratıklarla.** 2026-12-17'de oyuna çatışma eklendi (`src/catisma/`, NOVA RIFT
    projesinden uyarlandı); hikâyede ve Hayatta Kal'da vardır, gezi modunda yoktur. Düşmanlar yalnızca robot ve yaratıklardır; insan karakterler
-   (öğrenciler, yayalar) hiçbir zaman hedef olmaz ve zarar görmez. Araba bir yayaya yaklaşırsa yaya kenara zıplar.
+   (öğrenciler, yayalar) hiçbir zaman hedef olmaz ve zarar görmez.
 5. **Marka yok, gerçek kişi yok.** Marka adı ya da logosu (kafeler yalnızca "Kafe", "Yemek"), üniversitenin logosu,
    gerçek bir kişinin adı ya da yüzü oyuna girmez. Tek istisna: "Okulu Kurtar" görevindeki "Şahin Hoca" gerçek bir hocadır ve
    adının kullanılmasına izin vermiştir (proje sahibinin beyanı, 2026-12-17); yüzü, soyadı ve fotoğrafı eklenmez. Başka oyunların adları, logoları, karakterleri, müzikleri ve sesleri kullanılmaz.
 6. **Kaynak gösterimi kalır.** Ekranın sağ altındaki "© OpenStreetMap katkıda bulunanlar · Yükseklik: Mapzen Terrain Tiles"
    yazısı ve başlık ekranındaki "Katkılar" ekranı silinmez, gizlenmez.
 7. **Üretilmiş dosyaları elle değiştirmeyin:** `src/veri/kampus.json` ve `src/veri/arazi.json` betiklerle üretilir.
-8. **Önce `src/icerik/`.** Görev, konuşan öğrenci, afiş ve yeni bina eklemek için yalnızca `src/icerik/`
+8. **Önce `src/icerik/`.** Görev, afiş ve yeni bina eklemek için yalnızca `src/icerik/`
    klasöründeki listelere satır ekleyin. Oyun motorunu (`src/oyun/`, `src/dunya/`) ancak listelerle yapılamayan
    bir şey için değiştirin ve öğrenciye neyi neden değiştirdiğinizi söyleyin.
 9. **Bitirmeden önce kontrol edin:** `npm run build` hatasız bitmeli (TypeScript denetimi de bunun içindedir),
@@ -59,14 +59,13 @@ kampus-kusatmasi/
 ├── modelleme/           Blender betikleri: silah ve düşman modellerini üretir, müziği MP3'e çevirir (oyuna girmez)
 ├── public/
 │   ├── ses/             geliş, komutan ve zafer müzikleri (src/oyun/muzikUret.ts ile üretildi)
-│   ├── varliklar/       Kenney karakter ve araba modelleri (CC0)
+│   ├── varliklar/       Kenney karakter modeli (güvenlik görevlisi, CC0) ve telefon modeli
 │   ├── resimler/        bağlantı önizleme görseli (paylasim.jpg, index.html içindeki og:image)
 │   └── ogrenci/         ÖĞRENCİNİN GÖRSELLERİ (örnek: ornek-afis.png)
 └── src/
     ├── icerik/          ÖĞRENCİNİN DEĞİŞTİRECEĞİ LİSTELER
     │   ├── okuluKurtar.ts   ana görev: mesajlar, enerji kaynakları, dalgalar, komutan, transkript
     │   ├── gorevler.ts      görevler
-    │   ├── kisiler.ts       konuşan öğrenciler
     │   ├── afisler.ts       afiş panoları
     │   ├── yeniBinalar.ts   OpenStreetMap'te olmayan binalar
     │   └── tipler.ts        bu listelerdeki alanların açıklaması
@@ -74,9 +73,9 @@ kampus-kusatmasi/
     ├── veri.ts          veriyi okur: binalar, yollar, nizamiye, yerBul()
     ├── arazi.ts         yükseklik: yerY(x, z) arazi, yuk(x, z) yol ve merdiven dahil
     ├── durum.ts         oyun durumu: arayüz (zustand) ve her karede değişenler (oyun nesnesi)
-    ├── App.tsx          sahne: dünyayı, karakteri, arabayı, görevleri bir araya koyar
+    ├── App.tsx          sahne: dünyayı, karakteri, görevleri bir araya koyar
     ├── dunya/           çizilen dünya: arazi, binalar, çatılar, ağaçlar, gökyüzü, nizamiye, afişler
-    ├── oyun/            oynanış: karakter, araba, kamera ve tuşlar (Denetim), görev motoru, yayalar, sesler
+    ├── oyun/            oynanış: karakter, kamera ve tuşlar (Denetim), görev motoru, sesler
     ├── catisma/         çatışma: silahlar, düşmanlar ve yapay zekâ, arenalar, küreler, stil sayacı, efektler (ayarlar.ts)
     └── arayuz/          ekran üstü: başlık ekranı, radar, büyük harita, görev kutusu, afişler, yardım kartı
 ```
@@ -141,18 +140,6 @@ Boş bir yer seçin (yol, bina ve ağaç olmasın); yerini oyunda H kartındaki 
 Var olan bir OpenStreetMap binasının görünüşünü değiştirmek için `binalar.json` içindeki satırını düzenleyin
 (alanlar `README.md` dosyasında ve `src/veri.ts` içindeki `Gorunum` türünde açıklanır).
 
-### Konuşan, yürüyen öğrenci: `src/icerik/kisiler.ts`
-
-```ts
-{ ad: 'Ali', model: 'male-b', yol: [[56, 28.8], [76, 28.2]], soz: 'Merhaba! Ben Ali, bu dönem web tasarımı alıyorum.' },
-```
-
-Öğrenci `yol` noktaları arasında gidip gelir (tek nokta yazarsanız orada durur). Oyuncu yanına gelince durur,
-oyuncuya döner ve sözü ekranın altında bir konuşma kutusunda çıkar. Modeller: `female-a` … `female-f`, `male-a` … `male-f`
-(`public/varliklar/karakter/`, Kenney, CC0). Noktaları kaldırımın ya da yolun üstünden seçin.
-Kendi kendine dolaşan sessiz öğrenciler `src/oyun/Yayalar.tsx` içinde kendiliğinden seçilir (şimdilik 10 kişi);
-sayıyı artırmak kare hızını düşürür.
-
 ### Kendi görselinizle afiş: `src/icerik/afisler.ts`
 
 Görseli `public/ogrenci/` klasörüne koyun, sonra bir satır yazın:
@@ -183,7 +170,7 @@ Birden çok binanın aynı etiketi varsa (KAFE, MAVİ YURT) ilki seçilir; kesin
 
 ## Tuşlar
 
-W A S D ya da oklar: yürü, sür · fare: kamera · Shift: koş · Boşluk: zıpla, el freni, geliş sahnesini geç · F: arabaya bin, in ·
+W A S D ya da oklar: yürü · fare: kamera · Shift: koş · Boşluk: zıpla, geliş sahnesini geç ·
 Esc: duraklat (`src/arayuz/Duraklat.tsx`) · M: büyük harita · N: gündüz, gece · P: fotoğraf modu · G: grafik (düşük, normal, yüksek) · K: ses · R: nizamiyeye (ana görevde son kontrol noktasına) dön ·
 H: tuş kartı ve konum · sol tık / F: saldır · sağ tık / V: blok, savuşturma, şarjlı atış · 1-4, Q: silah ·
 C: atılma · E: nizamiyede telefonu okut ya da sendeleyen düşmanı bitir · O: nizamiyede kendi telefonunu kameraya göster. Boş tuşlar: Y, U, I, J, L, Z, X, B. Tuşlar `src/arayuz/Arayuz.tsx` (`Tuslar`)

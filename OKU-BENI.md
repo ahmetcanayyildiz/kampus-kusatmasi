@@ -45,7 +45,7 @@ Oyunda **H** tuşu tuşların listesini açar. Kartın altında o an durduğunuz
 
 ## 3. Ajanla geliştirin: üç örnek istem
 
-Görevler, konuşan öğrenciler, afişler ve yeni binalar `src/icerik/` klasöründeki listelerdedir.
+Görevler, afişler ve yeni binalar `src/icerik/` klasöründeki listelerdedir.
 Ajana ne istediğinizi açıkça söyleyin; her isteğin sonunda oyunu tarayıcıda açıp deneyin.
 
 **Yeni bir görev:**
@@ -63,14 +63,6 @@ Dosya adında boşluk ve Türkçe harf olmasın, örneğin `afisim.png`.
 AGENTS.md dosyasını oku. public/ogrenci/afisim.png görselimi kampüse afiş olarak koy: src/icerik/afisler.ts
 dosyasına bir satır ekle. Afiş [-120, 60] noktasında dursun, yüzü yola baksın, 4 metre genişliğinde olsun.
 Sonra npm run build çalıştır ve hata varsa düzelt.
-```
-
-**Yürüyen ve konuşan bir öğrenci:**
-
-```
-AGENTS.md dosyasını oku. src/icerik/kisiler.ts dosyasına yeni bir öğrenci ekle: adı Ali olsun, male-b modelini
-kullansın, DK binasının önündeki kaldırımda gidip gelsin. Oyuncu yanına gelince "Merhaba! Ben Ali, bu dönem
-web tasarımı alıyorum." desin. Sonra npm run build çalıştır ve hata varsa düzelt.
 ```
 
 Kurallar (ajan da bilir, siz de bilin): yalnızca kendi ürettiğiniz ya da CC0 gibi açık lisanslı görseller ve modeller;
